@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Una pregunta importante 💘</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle, #ffe6eb, #ffb3c6);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .box {
+      background: white;
+      padding: 35px;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 90%;
+      max-width: 420px;
+    }
+
+    h1 {
+      color: #e63946;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    #yes {
+      background: #e63946;
+      color: white;
+    }
+
+    #no {
+      background: #6c757d;
+      color: white;
+      margin-left: 15px;
+    }
+
+    #invite {
+      display: none;
+      animation: appear 1s ease forwards;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .love {
+      font-size: 42px;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box" id="question">
+    <h1>¿Quieres ser mi Valentín? 💘</h1>
+    <button id="yes">Sí 💖</button>
+    <button id="no">No 🙈</button>
+  </div>
+
+  <div class="box" id="invite">
+    <div class="love">❤️</div>
+    <h1>San Valentín</h1>
+    <p><strong>📅 14 de febrero</strong></p>
+    <p><strong>⏰ 21:00 horas</strong></p>
+    <p>👗 Vestirse elegante</p>
+    <p><strong>Te amo 💘</strong></p>
+  </div>
+
+  <script>
+    const yes = document.getElementById('yes');
+    const no = document.getElementById('no');
+    const question = document.getElementById('question');
+    const invite = document.getElementById('invite');
+
+    let grow = 1;
+
+    no.addEventListener('mouseover', () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      no.style.transform = `translate(${x}px, ${y}px)`;
+
+      grow += 0.15;
+      yes.style.transform = `scale(${grow})`;
+    });
+
+    yes.addEventListener('click', () => {
+      question.style.display = 'none';
+      invite.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
